@@ -9,8 +9,7 @@
    ```bash
    cp .env.example .env.local
    ```
-3. Add `GEMINI_API_KEY` in `.env.local`.
-4. Run dev server:
+3. Run dev server:
    ```bash
    npm run dev
    ```
@@ -21,21 +20,20 @@
 3. Set environment variable `GEMINI_API_KEY`.
 4. Deploy.
 
-## AI System Design
-- API route: `app/api/chat/route.ts`.
-- Strong internal system prompt enforces:
-  - Egyptian Arabic.
-  - strict structure.
-  - no hallucinations.
-  - scope control.
-- Knowledge is grounded in `data/knowledge.ts` only.
+## AI Reliability Architecture
+- **Strict policy layer** in `lib/systemPrompt.ts` enforces Egyptian Arabic, answer structure, anti-hallucination, and scope restrictions.
+- **Retrieval layer** in `lib/retrieval.ts` selects top-matching knowledge chunks only.
+- **Grounded response route** in `app/api/chat/route.ts` injects just the retrieved official context into Gemini.
+- **Reference transparency**: each API response returns used chunk IDs and the UI displays them.
 
-## Knowledge Base Updates
-- Edit `data/knowledge.ts` with new official campaign content only.
-- Keep statements factual and concise.
-- No external assumptions.
+## Knowledge Source & Updates
+- Official campaign data is stored in `data/knowledge.ts` as chunked entries with IDs and tags.
+- To update knowledge:
+  1. Add/modify chunks in `KNOWLEDGE_CHUNKS`.
+  2. Keep each chunk factual and short.
+  3. Never include unverified external data.
 
-## Future Improvements
-- Add RAG with embeddings + chunk retrieval.
-- Store chat history in Firestore.
-- Add answer citations from knowledge chunks.
+## Future Enhancements
+- Replace keyword retrieval with embedding-based retrieval.
+- Persist conversation history to Firestore.
+- Add admin panel for uploading new official PDFs and auto-chunking.

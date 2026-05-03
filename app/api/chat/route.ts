@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextRequest, NextResponse } from "next/server";
-import { KNOWLEDGE_BASE } from "@/data/knowledge";
 import { SYSTEM_PROMPT } from "@/lib/systemPrompt";
+import { formatContext, retrieveKnowledge } from "@/lib/retrieval";
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,18 +12,34 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid message." }, { status: 400 });
     }
 
-    if (!process.env.GEMINI_API_KEY) {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
       return NextResponse.json({ error: "Missing GEMINI_API_KEY." }, { status: 500 });
     }
 
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+    const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
-    const prompt = `${SYSTEM_PROMPT}\n\nقاعدة المعرفة الرسمية:\n${KNOWLEDGE_BASE}\n\nسؤال المستخدم:\n${userMessage}`;
-    const result = await model.generateContent(prompt);
+    const retrieved = retrieveKnowledge(userMessage, 5);
+    const context = formatContext(retrieved);
+
+    const prompt = `${SYSTEM_PROMPT}\n\nالمحتوى الرسمي المتاح فقط:\n${context}\n\nسؤال المستخدم:\n${userMessage}`;
+
+    const result = await model.generateContent({
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        topP: 0.9,
+        maxOutputTokens: 700,
+      },
+    });
+
     const text = result.response.text();
 
-    return NextResponse.json({ reply: text });
+    return NextResponse.json({
+      reply: text,
+      references: retrieved.map((chunk) => ({ id: chunk.id, title: chunk.title })),
+    });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Failed to generate response." }, { status: 500 });

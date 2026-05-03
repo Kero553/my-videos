@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; references?: { id: string; title: string }[] };
 
 const SUGGESTED_QUESTIONS = [
   "إيه الهدف الأساسي من مبادرة Build With AI؟",
-  "إيه الأدوات المتاحة لمجال الذكاء الاصطناعي؟",
+  "اشرحلي فرق استخدام Gemini API وVertex AI في المبادرة.",
   "إيه المتطلبات المطلوبة للمشاركة؟",
   "إزاي الدعم الفني بيتقدم للطلبة؟",
 ];
@@ -33,7 +33,7 @@ export default function ChatUI() {
       });
       const data = await res.json();
       const reply = data.reply ?? "حصلت مشكلة أثناء تجهيز الرد. حاول تاني.";
-      setMessages([...nextMessages, { role: "assistant", content: reply }]);
+      setMessages([...nextMessages, { role: "assistant", content: reply, references: data.references }]);
     } catch {
       setMessages([...nextMessages, { role: "assistant", content: "حصل خطأ في الاتصال بالخادم." }]);
     } finally {
@@ -45,7 +45,7 @@ export default function ChatUI() {
     <div className="grid gap-4">
       <div className="rounded-2xl bg-white p-5 shadow-sm">
         <h1 className="text-2xl font-bold">AI Assistant</h1>
-        <p className="mt-1 text-slate-600">اسأل أي حاجة تخص مبادرة Build With AI وهتاخد رد دقيق ومنظم باللهجة المصرية.</p>
+        <p className="mt-1 text-slate-600">مساعد دقيق مبني فقط على المحتوى الرسمي لمبادرة Build With AI.</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -58,13 +58,16 @@ export default function ChatUI() {
 
       <div className="min-h-[360px] rounded-2xl bg-white p-4 shadow-sm">
         <div className="space-y-3">
-          {messages.length === 0 && <p className="text-sm text-slate-500">ابدأ المحادثة بسؤال عن أهداف المبادرة أو الأدوات أو المتطلبات.</p>}
+          {messages.length === 0 && <p className="text-sm text-slate-500">ابدأ بسؤال عن الأهداف، الخدمات، الأدوات، أو المتطلبات.</p>}
           {messages.map((m, i) => (
-            <div key={i} className={`max-w-[85%] rounded-xl px-4 py-3 ${m.role === "user" ? "ml-auto bg-slate-900 text-white" : "bg-slate-100 text-slate-900"}`}>
+            <div key={i} className={`max-w-[90%] rounded-xl px-4 py-3 ${m.role === "user" ? "ml-auto bg-slate-900 text-white" : "bg-slate-100 text-slate-900"}`}>
               <p className="whitespace-pre-wrap text-sm leading-7">{m.content}</p>
+              {m.role === "assistant" && m.references && m.references.length > 0 && (
+                <p className="mt-2 text-xs text-slate-500">المقاطع المستخدمة: {m.references.map((r) => `#${r.id}`).join("، ")}</p>
+              )}
             </div>
           ))}
-          {loading && <p className="text-sm text-slate-500">المساعد بيكتب دلوقتي...</p>}
+          {loading && <p className="text-sm text-slate-500">المساعد بيحضّر الرد...</p>}
         </div>
       </div>
 

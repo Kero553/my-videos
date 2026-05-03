@@ -1,40 +1,72 @@
-export const KNOWLEDGE_BASE = `
-BUILD WITH AI CAMPAIGN
+export type KnowledgeChunk = {
+  id: string;
+  title: string;
+  content: string;
+  tags: string[];
+};
 
-Overview:
-- Strategic initiative for senior-year students and researchers.
-- Uses Google Cloud Platform and advanced AI models in academic workflow.
-- Goal: increase technical complexity and market readiness of graduation projects.
-
-Objectives:
-- Access to Google Cloud credits, Gemini API, Firebase.
-- Technical excellence via high-performance compute (GPUs/TPUs) for modern AI research.
-- Industry alignment between theory and professional cloud architecture.
-- Resource accessibility by reducing financial and hardware barriers.
-- Certified learning outcomes through structured tracks and workshops.
-- Professional credentialing through Google Badges (Google Cloud Skills Boost).
-
-Core services by discipline:
-- Artificial Intelligence: Vertex AI + Gemini API; supports deep learning training and advanced LLM integration.
-- Data Science: BigQuery + Looker; supports large-scale analytics and thesis-grade visualizations.
-- Cybersecurity: Cloud IAM + Chronicle; supports simulation of cloud security, identity management, and threat detection.
-- Software Engineering: Firebase + App Engine; supports scalable web/mobile deployment with realtime database features.
-
-Distribution and leadership framework:
-- Managed and distributed via GDG OnCampus leadership.
-- Centralized access point for credits, API keys, and platform access.
-- Resource allocation based on each project team's technical requirements.
-- Workshops and Office Hours for integration support.
-
-Strategic benefits:
-- Positions faculty as innovation leader.
-- Graduates gain cloud environment experience used by top tech firms.
-- Improves graduation project portfolio and student employability.
-
-Requirements:
-- Lab schedule: 2 days per week for next 3 weeks.
-- Lab duration: 2-3 hours max.
-- Stable internet is required.
-- University post (social media).
-- Upgrade your skills.
-`;
+export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
+  {
+    id: "overview",
+    title: "Overview",
+    tags: ["overview", "initiative", "goal"],
+    content:
+      "The Build With AI campaign is a strategic initiative for senior-year students and researchers. It integrates Google Cloud Platform and advanced AI models into academic workflow to increase technical complexity and market readiness of graduation projects.",
+  },
+  {
+    id: "objectives",
+    title: "Objectives",
+    tags: ["objectives", "credits", "certificates", "badges"],
+    content:
+      "Objectives include access to Google Cloud credits, Gemini API, and Firebase; technical excellence through GPUs/TPUs; industry alignment between theory and cloud architecture; removing hardware/financial barriers; certified training outcomes; and professional credentialing via Google Cloud Skills Boost badges.",
+  },
+  {
+    id: "ai-services",
+    title: "AI Field Services",
+    tags: ["ai", "vertex ai", "gemini api"],
+    content:
+      "For Artificial Intelligence, the campaign provides Vertex AI and Gemini API. Impact: training deep learning models and integrating state-of-the-art LLMs into local applications.",
+  },
+  {
+    id: "data-science-services",
+    title: "Data Science Services",
+    tags: ["data science", "bigquery", "looker"],
+    content:
+      "For Data Science, the campaign provides BigQuery and Looker. Impact: analyzing massive datasets and creating professional-grade visualizations for thesis work.",
+  },
+  {
+    id: "cybersecurity-services",
+    title: "Cybersecurity Services",
+    tags: ["cybersecurity", "cloud iam", "chronicle"],
+    content:
+      "For Cybersecurity, the campaign provides Cloud IAM and Chronicle. Impact: simulating cloud security protocols, identity management, and threat detection.",
+  },
+  {
+    id: "software-engineering-services",
+    title: "Software Engineering Services",
+    tags: ["software engineering", "firebase", "app engine"],
+    content:
+      "For Software Engineering, the campaign provides Firebase and App Engine. Impact: rapid deployment of scalable web/mobile apps with real-time database capabilities.",
+  },
+  {
+    id: "distribution",
+    title: "Distribution & Leadership",
+    tags: ["gdg", "leadership", "allocation", "support"],
+    content:
+      "Services are managed through GDG OnCampus leadership with centralized access for credits/API keys/platform access, project vetting by technical requirement, and integration support through specialized workshops and office hours.",
+  },
+  {
+    id: "benefits",
+    title: "Strategic Faculty Benefits",
+    tags: ["benefits", "employability", "faculty"],
+    content:
+      "The campaign positions the faculty as a technology innovation leader, improves graduation-project portfolio quality, and increases student employability through exposure to real cloud environments used by major technology firms.",
+  },
+  {
+    id: "requirements",
+    title: "Requirements",
+    tags: ["requirements", "lab", "internet", "schedule"],
+    content:
+      "Requirements: lab schedule 2 days/week for next 3 weeks, lab duration 2-3 hours maximum, stable internet, university social-media post, and a focus on upgrading skills.",
+  },
+];
